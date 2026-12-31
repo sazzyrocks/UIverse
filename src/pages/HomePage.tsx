@@ -67,7 +67,7 @@ const PRINCIPLES = [
   {
     id: 'keyboard-focus',
     title: 'Keyboard focus',
-    caption: 'Visible 2px cobalt outlines and predictable Escape handling keep flows reachable.',
+    caption: 'Visible 2px terracotta outlines and predictable Escape handling keep flows reachable.',
     visual: 'focus' as const,
   },
   {
@@ -171,7 +171,7 @@ function HeroSpecimenWidget() {
         </div>
       ) : (
         <pre className="mt-4 overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 font-mono text-[11.5px] leading-relaxed text-[var(--ink-primary)]">
-          <code>{`--accent: #2563eb;\n--accent-soft: #e8f0fe;\n--bg-canvas: #faf9f5;\n--border-hairline: #e5e2dc;`}</code>
+          <code>{`--accent: #c2410c;\n--accent-soft: #faeae2;\n--bg-canvas: #f4f1ec;\n--border-hairline: #ddd7cc;`}</code>
         </pre>
       )}
     </div>
@@ -187,7 +187,7 @@ function PrincipleVisual({
     const swatches = [
       { label: 'canvas', color: 'var(--bg-canvas)' },
       { label: 'surface', color: 'var(--bg-surface)' },
-      { label: 'cobalt', color: 'var(--accent)' },
+      { label: 'terracotta', color: 'var(--accent)' },
       { label: 'ink', color: 'var(--ink-primary)' },
     ];
     return (
@@ -437,7 +437,7 @@ export function HomePage() {
       <section data-section="" id="build-hero">
         <BuildReveal
           agent="Palette"
-          log="painted the sky"
+          log="laid warm clay canvas"
           label="Hero stage"
           dimensions="1216 x 470"
           tone="sky"
@@ -448,37 +448,65 @@ export function HomePage() {
             className="relative overflow-hidden rounded-[20px] border border-[var(--border-hairline)] px-6 pb-16 pt-10 sm:px-10 sm:pb-20 sm:pt-12 lg:px-12 lg:pb-20 lg:pt-14"
             style={{ backgroundColor: 'var(--pastel-sky)' }}
           >
-          {/* Subtle flat white SVG cloud silhouettes */}
+          {/* Calm architectural drafting motif (flat static SVG, zero animations) */}
           <svg
             aria-hidden="true"
-            viewBox="0 0 1200 420"
+            viewBox="0 0 1200 460"
             fill="none"
             className="pointer-events-none absolute inset-0 h-full w-full"
             preserveAspectRatio="xMidYMid slice"
           >
-            <g opacity="0.62">
-              <path
-                d="M90 92c0-18 15-32 34-32 6-24 28-42 54-42 31 0 56 24 58 54 17 2 30 16 30 33 0 18-15 33-34 33H124c-19 0-34-15-34-33v-13Z"
-                fill="var(--bg-surface)"
-              />
+            {/* Subtle drafting gridlines */}
+            <g stroke="var(--ink-primary)" strokeOpacity="0.055" strokeWidth="1">
+              <line x1="0" y1="92" x2="1200" y2="92" />
+              <line x1="0" y1="184" x2="1200" y2="184" />
+              <line x1="0" y1="276" x2="1200" y2="276" />
+              <line x1="0" y1="368" x2="1200" y2="368" />
+              <line x1="160" y1="0" x2="160" y2="460" />
+              <line x1="360" y1="0" x2="360" y2="460" />
+              <line x1="560" y1="0" x2="560" y2="460" />
+              <line x1="760" y1="0" x2="760" y2="460" />
+              <line x1="960" y1="0" x2="960" y2="460" />
+              <line x1="1120" y1="0" x2="1120" y2="460" />
             </g>
-            <g opacity="0.5">
-              <path
-                d="M780 68c0-16 13-29 30-29 7-20 26-34 49-34 26 0 48 19 52 44 15 2 27 14 27 29 0 17-14 30-31 30H811c-17 0-31-13-31-30v-10Z"
-                fill="var(--bg-surface)"
-              />
+
+            {/* Two quiet intersecting quarter-arcs */}
+            <path
+              d="M1200 460H860C860 272.223 1012.22 120 1200 120V460Z"
+              fill="var(--bg-surface)"
+              fillOpacity="0.42"
+            />
+            <path
+              d="M860 460C860 272.223 1012.22 120 1200 120"
+              stroke="var(--accent)"
+              strokeOpacity="0.16"
+              strokeWidth="1.25"
+              strokeDasharray="5 5"
+            />
+            <path
+              d="M0 0H260C260 143.594 143.594 260 0 260V0Z"
+              fill="var(--bg-surface)"
+              fillOpacity="0.32"
+            />
+            <path
+              d="M260 0C260 143.594 143.594 260 0 260"
+              stroke="var(--accent)"
+              strokeOpacity="0.14"
+              strokeWidth="1.25"
+            />
+
+            {/* Crisp architectural corner registration marks */}
+            <g stroke="var(--accent)" strokeOpacity="0.28" strokeWidth="1.25" strokeLinecap="square">
+              <path d="M28 42V28H42" />
+              <path d="M1158 28H1172V42" />
+              <path d="M28 418V432H42" />
+              <path d="M1158 432H1172V418" />
             </g>
-            <g opacity="0.44">
-              <path
-                d="M460 356c0-15 12-26 27-26 7-19 25-32 46-32 25 0 46 18 50 42 14 2 25 14 25 28 0 16-13 28-29 28H489c-16 0-29-12-29-28v-12Z"
-                fill="var(--bg-surface)"
-              />
-            </g>
-            <g opacity="0.48">
-              <path
-                d="M960 330c0-17 14-31 32-31 8-22 29-38 54-38 29 0 53 22 56 50 17 2 30 16 30 33 0 18-15 32-33 32H992c-18 0-32-14-32-32v-14Z"
-                fill="var(--bg-surface)"
-              />
+            <g stroke="var(--ink-primary)" strokeOpacity="0.18" strokeWidth="1" strokeLinecap="square">
+              <path d="M554 92H566M560 86V98" />
+              <path d="M754 184H766M760 178V190" />
+              <path d="M154 276H166M160 270V282" />
+              <path d="M954 276H966M960 270V282" />
             </g>
           </svg>
 
