@@ -26,9 +26,9 @@ const ICON_CATEGORIES: { id: 'all' | IconCategory; label: string }[] = [
 const SIZE_OPTIONS = [16, 24, 32, 40] as const;
 
 const TINT_OPTIONS = [
-  { id: 'ink', label: 'Charcoal ink', hex: '#141923' },
-  { id: 'accent', label: 'Cobalt accent', hex: '#2563EB' },
-  { id: 'slate', label: 'Muted slate', hex: '#5E6976' },
+  { id: 'ink', label: 'Espresso ink', hex: '#1F1B18' },
+  { id: 'accent', label: 'Terracotta accent', hex: '#C2410C' },
+  { id: 'umber', label: 'Warm umber', hex: '#6B6058' },
 ] as const;
 
 async function copySvgMarkup(text: string): Promise<boolean> {
