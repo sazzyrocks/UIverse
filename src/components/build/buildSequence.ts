@@ -12,7 +12,7 @@ export type AgentName =
   | 'Prism'
   | 'Audit';
 
-export type AgentPaletteKey = 'charcoal' | 'cobalt' | 'amber' | 'coral';
+export type AgentPaletteKey = 'espresso' | 'terracotta' | 'spruce' | 'ochre';
 
 export type BuildTone =
   | 'sky'
@@ -47,25 +47,25 @@ export interface SectionMeta {
 }
 
 export const AGENT_PALETTES: Record<AgentPaletteKey, AgentPalette> = {
-  charcoal: {
-    bg: '#141923',
-    text: '#FFFFFF',
-    border: '#1F2937',
+  espresso: {
+    bg: '#1F1B18',
+    text: '#FCFBF8',
+    border: '#14110F',
   },
-  cobalt: {
-    bg: '#2563EB',
+  terracotta: {
+    bg: '#C2410C',
     text: '#FFFFFF',
-    border: '#1D4ED8',
+    border: '#9A3412',
   },
-  amber: {
-    bg: '#D97706',
-    text: '#141923',
-    border: '#B45309',
-  },
-  coral: {
-    bg: '#E11D48',
+  spruce: {
+    bg: '#0F5C52',
     text: '#FFFFFF',
-    border: '#BE123C',
+    border: '#0B463E',
+  },
+  ochre: {
+    bg: '#D4941C',
+    text: '#1F1B18',
+    border: '#B47B12',
   },
 };
 
@@ -75,18 +75,18 @@ const AGENT_SPECS: Array<{
   palette: AgentPaletteKey;
   defaultLog: string;
 }> = [
-  { name: 'Conductor', role: 'Orchestration', palette: 'charcoal', defaultLog: 'coordinated the frame' },
-  { name: 'Frame', role: 'Layout framing', palette: 'cobalt', defaultLog: 'laid out the frame' },
-  { name: 'Type', role: 'Type hierarchy', palette: 'charcoal', defaultLog: 'set display typography' },
-  { name: 'Grid', role: 'Spatial rhythm', palette: 'amber', defaultLog: 'snapped the grid columns' },
-  { name: 'Palette', role: 'Surface tints', palette: 'coral', defaultLog: 'painted surface tones' },
-  { name: 'Motion', role: 'Timing curves', palette: 'cobalt', defaultLog: 'tuned motion curves' },
-  { name: 'Token', role: 'CSS variables', palette: 'amber', defaultLog: 'bound design tokens' },
-  { name: 'Vector', role: 'SVG geometry', palette: 'coral', defaultLog: 'drew vector geometry' },
-  { name: 'Pulse', role: 'Interactive states', palette: 'cobalt', defaultLog: 'wired interactive states' },
-  { name: 'Atlas', role: 'Directory structure', palette: 'charcoal', defaultLog: 'linked route directory' },
-  { name: 'Prism', role: 'Contrast check', palette: 'amber', defaultLog: 'balanced ink contrast' },
-  { name: 'Audit', role: 'Final verification', palette: 'coral', defaultLog: 'verified layout spacing' },
+  { name: 'Conductor', role: 'Orchestration', palette: 'espresso', defaultLog: 'coordinated the frame' },
+  { name: 'Frame', role: 'Layout framing', palette: 'terracotta', defaultLog: 'laid out the frame' },
+  { name: 'Type', role: 'Type hierarchy', palette: 'espresso', defaultLog: 'set display typography' },
+  { name: 'Grid', role: 'Spatial rhythm', palette: 'ochre', defaultLog: 'snapped the grid columns' },
+  { name: 'Palette', role: 'Surface tints', palette: 'spruce', defaultLog: 'painted surface tones' },
+  { name: 'Motion', role: 'Timing curves', palette: 'terracotta', defaultLog: 'tuned motion curves' },
+  { name: 'Token', role: 'CSS variables', palette: 'ochre', defaultLog: 'bound design tokens' },
+  { name: 'Vector', role: 'SVG geometry', palette: 'spruce', defaultLog: 'drew vector geometry' },
+  { name: 'Pulse', role: 'Interactive states', palette: 'terracotta', defaultLog: 'wired interactive states' },
+  { name: 'Atlas', role: 'Directory structure', palette: 'espresso', defaultLog: 'linked route directory' },
+  { name: 'Prism', role: 'Contrast check', palette: 'ochre', defaultLog: 'balanced ink contrast' },
+  { name: 'Audit', role: 'Final verification', palette: 'spruce', defaultLog: 'verified layout spacing' },
 ];
 
 export const AGENTS: AgentDefinition[] = AGENT_SPECS.map((spec) => {
@@ -111,15 +111,15 @@ export const AGENT_BY_NAME: Record<AgentName, AgentDefinition> = AGENTS.reduce(
 );
 
 export const TONE_PAINT_HEX: Record<BuildTone, string> = {
-  sky: '#BFDBFE',
-  ice: '#BAE6FD',
-  mint: '#BBF7D0',
-  cream: '#FDE68A',
-  blush: '#FECDD3',
-  lavender: '#DDD6FE',
-  sage: '#C8E1C8',
-  sand: '#EBDCC0',
-  neutral: '#E5E2DC',
+  sky: '#F2E6DC',
+  ice: '#E6EEF0',
+  mint: '#E4EFE7',
+  cream: '#FBF0D9',
+  blush: '#F9E5E1',
+  lavender: '#ECE6F2',
+  sage: '#E9EFE2',
+  sand: '#F1E9DA',
+  neutral: '#EAE5DC',
 };
 
 export function formatBuildTimestamp(ms: number): string {
