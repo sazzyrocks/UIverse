@@ -228,7 +228,7 @@ export const UI_COMPONENTS: UIComponentItem[] = [
     category: 'actions',
     summary: 'Primary, secondary, and quiet button variants with crisp focus rings and a 0.98 press scale.',
     tags: ['button', 'focus-visible', 'press'],
-    usageNote: 'Reserve the cobalt fill for a single primary commitment per section.',
+    usageNote: 'Reserve the terracotta fill for a single primary commitment per section.',
     previewKey: 'tactile-button',
     addedDate: '2026-11-18',
     code: `export function TactileButton({
@@ -241,16 +241,16 @@ export const UI_COMPONENTS: UIComponentItem[] = [
   onClick?: () => void;
 }) {
   const styles = {
-    primary: 'bg-[#2563EB] text-white hover:bg-[#1D4ED8] border border-transparent',
-    secondary: 'bg-white text-[#141923] border border-[#E5E2DC] hover:bg-[#F3F1EB]',
-    ghost: 'bg-transparent text-[#4B5563] border border-transparent hover:bg-[#F3F1EB] hover:text-[#141923]',
+    primary: 'bg-[#C2410C] text-white hover:bg-[#9A3412] border border-transparent',
+    secondary: 'bg-[#FCFBF8] text-[#1F1B18] border border-[#DDD7CC] hover:bg-[#EAE5DC]',
+    ghost: 'bg-transparent text-[#514942] border border-transparent hover:bg-[#EAE5DC] hover:text-[#1F1B18]',
   };
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className={\`inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 text-sm font-medium transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] \${styles[variant]}\`}
+      className={\`inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 text-sm font-medium transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2410C] \${styles[variant]}\`}
     >
       {children}
     </button>
@@ -283,7 +283,7 @@ export const UI_COMPONENTS: UIComponentItem[] = [
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-[#141923]">
+      <label htmlFor={id} className="text-sm font-medium text-[#1F1B18]">
         {label}
       </label>
       <input
@@ -292,12 +292,12 @@ export const UI_COMPONENTS: UIComponentItem[] = [
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? \`\${id}-err\` : helper ? \`\${id}-help\` : undefined}
-        className={\`min-h-[42px] rounded-lg border bg-white px-3 text-sm text-[#141923] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] \${error ? 'border-[#991B1B]' : 'border-[#E5E2DC]'}\`}
+        className={\`min-h-[42px] rounded-lg border bg-[#FCFBF8] px-3 text-sm text-[#1F1B18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C2410C] \${error ? 'border-[#99261B]' : 'border-[#DDD7CC]'}\`}
       />
       {error ? (
-        <p id={\`\${id}-err\`} className="text-xs text-[#991B1B]">{error}</p>
+        <p id={\`\${id}-err\`} className="text-xs text-[#99261B]">{error}</p>
       ) : helper ? (
-        <p id={\`\${id}-help\`} className="text-xs text-[#5E6976]">{helper}</p>
+        <p id={\`\${id}-help\`} className="text-xs text-[#6B6058]">{helper}</p>
       ) : null}
     </div>
   );
@@ -324,7 +324,7 @@ export function SegmentedTabs({
   onChange: (next: string) => void;
 }) {
   return (
-    <div role="tablist" className="inline-flex rounded-xl border border-[#E5E2DC] bg-[#F3F1EB] p-1">
+    <div role="tablist" className="inline-flex rounded-xl border border-[#DDD7CC] bg-[#EAE5DC] p-1">
       {options.map((option) => {
         const active = option === value;
         return (
@@ -334,13 +334,13 @@ export function SegmentedTabs({
             type="button"
             aria-selected={active}
             onClick={() => onChange(option)}
-            className={\`relative min-h-[34px] rounded-lg px-3.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#2563EB] \${active ? 'text-[#141923]' : 'text-[#5E6976]'}\`}
+            className={\`relative min-h-[34px] rounded-lg px-3.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-[#C2410C] \${active ? 'text-[#1F1B18]' : 'text-[#6B6058]'}\`}
           >
             {active && (
               <motion.span
                 layoutId="segmented-pill"
                 transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                className="absolute inset-0 rounded-lg bg-white border border-[#E5E2DC]"
+                className="absolute inset-0 rounded-lg bg-[#FCFBF8] border border-[#DDD7CC]"
               />
             )}
             <span className="relative z-10">{option}</span>
@@ -365,9 +365,9 @@ export function SegmentedTabs({
     <div
       role="status"
       aria-live="polite"
-      className="inline-flex items-center gap-2.5 rounded-xl border border-[#E5E2DC] bg-white px-4 py-2.5 text-sm text-[#141923] shadow-[0_10px_30px_rgba(20,25,35,0.07)]"
+      className="inline-flex items-center gap-2.5 rounded-xl border border-[#DDD7CC] bg-[#FCFBF8] px-4 py-2.5 text-sm text-[#1F1B18] shadow-[0_10px_30px_rgba(31,27,24,0.07)]"
     >
-      <span className="h-2 w-2 rounded-full bg-[#166534]" aria-hidden="true" />
+      <span className="h-2 w-2 rounded-full bg-[#165947]" aria-hidden="true" />
       <span>{message}</span>
     </div>
   );
@@ -384,12 +384,12 @@ export function SegmentedTabs({
     addedDate: '2026-10-21',
     code: `export function SkeletonRow() {
   return (
-    <div className="rounded-xl border border-[#E5E2DC] bg-white p-4" aria-busy="true">
+    <div className="rounded-xl border border-[#DDD7CC] bg-[#FCFBF8] p-4" aria-busy="true">
       <div className="flex items-center gap-3">
-        <div className="h-10 w-10 rounded-lg bg-[#E5E2DC]/70 animate-pulse" />
+        <div className="h-10 w-10 rounded-lg bg-[#DDD7CC]/70 animate-pulse" />
         <div className="flex-1 space-y-2">
-          <div className="h-3.5 w-2/5 rounded bg-[#E5E2DC]/80 animate-pulse" />
-          <div className="h-3 w-3/4 rounded bg-[#E5E2DC]/50 animate-pulse" />
+          <div className="h-3.5 w-2/5 rounded bg-[#DDD7CC]/80 animate-pulse" />
+          <div className="h-3 w-3/4 rounded bg-[#DDD7CC]/50 animate-pulse" />
         </div>
       </div>
     </div>
@@ -411,18 +411,18 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-y border-[#E5E2DC]">
+    <div className="border-y border-[#DDD7CC]">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex min-h-[48px] w-full items-center justify-between py-3 text-left text-sm font-medium text-[#141923]"
+        className="flex min-h-[48px] w-full items-center justify-between py-3 text-left text-sm font-medium text-[#1F1B18]"
       >
         <span>{title}</span>
-        <span className="font-mono text-xs text-[#5E6976]">{open ? 'Hide' : 'Show'}</span>
+        <span className="font-mono text-xs text-[#6B6058]">{open ? 'Hide' : 'Show'}</span>
       </button>
       {open && (
-        <p className="pb-4 text-sm leading-relaxed text-[#4B5563]">{body}</p>
+        <p className="pb-4 text-sm leading-relaxed text-[#514942]">{body}</p>
       )}
     </div>
   );
@@ -445,14 +445,14 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   onSelect: (id: string) => void;
 }) {
   return (
-    <div role="menu" className="w-52 rounded-xl border border-[#E5E2DC] bg-white p-1.5 shadow-[0_10px_30px_rgba(20,25,35,0.07)]">
+    <div role="menu" className="w-52 rounded-xl border border-[#DDD7CC] bg-[#FCFBF8] p-1.5 shadow-[0_10px_30px_rgba(31,27,24,0.07)]">
       {items.map((item) => (
         <button
           key={item.id}
           role="menuitem"
           type="button"
           onClick={() => onSelect(item.id)}
-          className={\`flex min-h-[36px] w-full items-center rounded-lg px-3 text-left text-sm hover:bg-[#F3F1EB] \${item.destructive ? 'text-[#991B1B]' : 'text-[#141923]'}\`}
+          className={\`flex min-h-[36px] w-full items-center rounded-lg px-3 text-left text-sm hover:bg-[#EAE5DC] \${item.destructive ? 'text-[#99261B]' : 'text-[#1F1B18]'}\`}
         >
           {item.label}
         </button>
@@ -480,9 +480,9 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   description: string;
 }) {
   const map = {
-    info: 'bg-[#E8F0FE] text-[#141923] border-[#BFDBFE]',
-    warn: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
-    success: 'bg-[#E6F4EC] text-[#166534] border-[#BBF7D0]',
+    info: 'bg-[#FAEAE2] text-[#1F1B18] border-[#F2CBB8]',
+    warn: 'bg-[#FBF0D9] text-[#8A530F] border-[#EED6A4]',
+    success: 'bg-[#E4EFE7] text-[#165947] border-[#C1D9C8]',
   };
   return (
     <aside className={\`rounded-xl border px-4 py-3 text-sm \${map[tone]}\`}>
@@ -506,13 +506,13 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   tone = 'neutral',
 }: {
   label: string;
-  tone?: 'neutral' | 'cobalt' | 'mint' | 'amber';
+  tone?: 'neutral' | 'terracotta' | 'spruce' | 'ochre';
 }) {
   const tones = {
-    neutral: 'bg-[#F3F1EB] text-[#4B5563] border-[#E5E2DC]',
-    cobalt: 'bg-[#E8F0FE] text-[#1D4ED8] border-[#C7DCFD]',
-    mint: 'bg-[#E4F5EC] text-[#166534] border-[#C2E7D3]',
-    amber: 'bg-[#FDF3DC] text-[#92400E] border-[#F2DCAB]',
+    neutral: 'bg-[#EAE5DC] text-[#514942] border-[#DDD7CC]',
+    terracotta: 'bg-[#FAEAE2] text-[#9A3412] border-[#F2CBB8]',
+    spruce: 'bg-[#E4EFE7] text-[#165947] border-[#C1D9C8]',
+    ochre: 'bg-[#FBF0D9] text-[#8A530F] border-[#EED6A4]',
   };
   return (
     <span className={\`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium \${tones[tone]}\`}>
@@ -545,18 +545,18 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
         type="button"
         disabled={page <= 1}
         onClick={() => onChange(page - 1)}
-        className="min-h-[38px] rounded-lg border border-[#E5E2DC] bg-white px-3 text-sm disabled:opacity-45"
+        className="min-h-[38px] rounded-lg border border-[#DDD7CC] bg-[#FCFBF8] px-3 text-sm disabled:opacity-45"
       >
         Previous
       </button>
-      <span className="font-mono text-xs text-[#5E6976] tabular-nums">
+      <span className="font-mono text-xs text-[#6B6058] tabular-nums">
         Page {page} of {total}
       </span>
       <button
         type="button"
         disabled={page >= total}
         onClick={() => onChange(page + 1)}
-        className="min-h-[38px] rounded-lg border border-[#E5E2DC] bg-white px-3 text-sm disabled:opacity-45"
+        className="min-h-[38px] rounded-lg border border-[#DDD7CC] bg-[#FCFBF8] px-3 text-sm disabled:opacity-45"
       >
         Next
       </button>
@@ -585,13 +585,13 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   onAction: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#D3CEC4] bg-[#FAF9F5] px-6 py-10 text-center">
-      <h3 className="font-display text-2xl text-[#141923]">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-sm text-[#4B5563]">{description}</p>
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-[#C5BCAE] bg-[#F4F1EC] px-6 py-10 text-center">
+      <h3 className="font-display text-2xl text-[#1F1B18]">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm text-[#514942]">{description}</p>
       <button
         type="button"
         onClick={onAction}
-        className="mt-4 min-h-[38px] rounded-lg border border-[#E5E2DC] bg-white px-4 text-sm font-medium text-[#141923] hover:bg-[#F3F1EB]"
+        className="mt-4 min-h-[38px] rounded-lg border border-[#DDD7CC] bg-[#FCFBF8] px-4 text-sm font-medium text-[#1F1B18] hover:bg-[#EAE5DC]"
       >
         {actionLabel}
       </button>
@@ -618,19 +618,19 @@ export function DisclosureRow({ title, body }: { title: string; body: string }) 
   placeholder?: string;
 }) {
   return (
-    <div className="flex min-h-[42px] items-center gap-2 rounded-xl border border-[#E5E2DC] bg-white px-3 focus-within:border-[#2563EB]">
+    <div className="flex min-h-[42px] items-center gap-2 rounded-xl border border-[#DDD7CC] bg-[#FCFBF8] px-3 focus-within:border-[#C2410C]">
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-transparent text-sm text-[#141923] placeholder:text-[#5E6976] focus:outline-none"
+        className="w-full bg-transparent text-sm text-[#1F1B18] placeholder:text-[#6B6058] focus:outline-none"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
-          className="rounded px-2 py-1 text-xs font-medium text-[#4B5563] hover:bg-[#F3F1EB]"
+          className="rounded px-2 py-1 text-xs font-medium text-[#514942] hover:bg-[#EAE5DC]"
         >
           Clear
         </button>
@@ -724,10 +724,10 @@ export const TEMPLATES: TemplateItem[] = [
     name: 'Transparent Plan Comparison',
     domain: 'SaaS & Tooling',
     layoutPattern: '3-Tier Editorial Matrix + Hairline Table',
-    summary: 'Honest, low-noise tier layout using a single cobalt accent border for the recommended plan and a clean feature matrix.',
+    summary: 'Honest, low-noise tier layout using a single terracotta accent border for the recommended plan and a clean feature matrix.',
     sections: [
       'Header with billing cadence toggle',
-      '3-column flat white tier cards',
+      '3-column flat cotton tier cards',
       'Comparison matrix with hairline rows',
       'Compact keyboard-accessible FAQ rows',
     ],
@@ -736,7 +736,7 @@ export const TEMPLATES: TemplateItem[] = [
     previewType: 'pricing-ledger',
     starterCode: `<section className="studio-container space-y-10 py-10">
   <div className="grid gap-6 md:grid-cols-3">
-    {/* Three flat white plan cards; highlight middle tier with 1px cobalt border */}
+    {/* Three flat cotton plan cards; highlight middle tier with 1px terracotta border */}
   </div>
   <div className="overflow-x-auto rounded-2xl border border-[var(--border-hairline)] bg-white">
     <table className="w-full text-left text-sm">{/* Feature rows */}</table>
@@ -863,7 +863,7 @@ const item = {
     code: `<motion.span
   layoutId="active-indicator"
   transition={{ type: 'spring', stiffness: 480, damping: 36 }}
-  className="absolute inset-0 rounded-lg bg-white border border-[#E5E2DC]"
+  className="absolute inset-0 rounded-lg bg-[#FCFBF8] border border-[#DDD7CC]"
 />`,
   },
   {
@@ -888,84 +888,84 @@ export const COLOR_TOKENS: ColorTokenGroup[] = [
   {
     id: 'canvas-ink',
     title: 'Canvas & Ink',
-    description: 'Warm cream paper ground paired with deep charcoal ink so contrast stays comfortable without harsh pure black.',
+    description: 'Warm stone linen ground paired with deep espresso ink so contrast stays comfortable without harsh pure black.',
     tokens: [
       {
-        name: 'Canvas Paper',
+        name: 'Stone Linen',
         token: '--bg-canvas',
-        hex: '#FAF9F5',
+        hex: '#F4F1EC',
         role: 'Global page background',
+        contrastNote: '15.2:1 with Ink Primary',
+      },
+      {
+        name: 'Cotton Stock',
+        token: '--bg-surface',
+        hex: '#FCFBF8',
+        role: 'Cards, drawers, HUD, inputs',
         contrastNote: '16.5:1 with Ink Primary',
       },
       {
-        name: 'Flat Surface',
-        token: '--bg-surface',
-        hex: '#FFFFFF',
-        role: 'Cards, drawers, HUD, inputs',
-        contrastNote: '17.3:1 with Ink Primary',
-      },
-      {
-        name: 'Subtle Fill',
+        name: 'Pressed Stone',
         token: '--bg-subtle',
-        hex: '#F3F1EB',
+        hex: '#EAE5DC',
         role: 'Tracks, hover fills, muted tags',
-        contrastNote: '15.2:1 with Ink Primary',
+        contrastNote: '13.6:1 with Ink Primary',
       },
       {
         name: 'Hairline Border',
         token: '--border-hairline',
-        hex: '#E5E2DC',
+        hex: '#DDD7CC',
         role: 'Card edges and structural rules',
         contrastNote: 'Decorative 1px divider',
       },
       {
-        name: 'Ink Primary',
+        name: 'Espresso Ink',
         token: '--ink-primary',
-        hex: '#141923',
+        hex: '#1F1B18',
         role: 'Headings and primary body copy',
-        contrastNote: 'AAA on Canvas and White',
+        contrastNote: 'AAA on Canvas and Surface',
       },
       {
-        name: 'Ink Secondary',
+        name: 'Warm Umber',
         token: '--ink-secondary',
-        hex: '#4B5563',
+        hex: '#514942',
         role: 'Descriptions and secondary text',
-        contrastNote: '7.1:1 on Canvas (AAA)',
+        contrastNote: '7.8:1 on Canvas (AAA)',
       },
       {
-        name: 'Ink Muted',
+        name: 'Stone Gray',
         token: '--ink-muted',
-        hex: '#5E6976',
+        hex: '#6B6058',
         role: 'Timestamps, labels, metadata',
-        contrastNote: '5.2:1 on Canvas (AA)',
+        contrastNote: '5.4:1 on Canvas (AA)',
       },
     ],
   },
   {
     id: 'accent',
-    title: 'Single Cobalt Accent',
-    description: 'One purposeful accent family reserved for active states, primary calls to action, selection marquees, and focus rings.',
+    title: 'Single Terracotta Accent',
+    description: 'One purposeful kiln-vermilion accent family reserved for active states, primary calls to action, selection marquees, and focus rings.',
     tokens: [
       {
-        name: 'Cobalt Accent',
+        name: 'Terracotta Accent',
         token: '--accent',
-        hex: '#2563EB',
+        hex: '#C2410C',
         role: 'Primary buttons, active links, focus ring',
-        contrastNote: '5.17:1 with White text',
+        contrastNote: '5.18:1 with White text',
       },
       {
-        name: 'Cobalt Hover',
+        name: 'Kiln Rust',
         token: '--accent-hover',
-        hex: '#1D4ED8',
+        hex: '#9A3412',
         role: 'Hover and pressed primary state',
-        contrastNote: '6.7:1 with White text',
+        contrastNote: '7.31:1 with White text',
       },
       {
-        name: 'Cobalt Soft',
+        name: 'Apricot Wash',
         token: '--accent-soft',
-        hex: '#E8F0FE',
+        hex: '#FAEAE2',
         role: 'Active pill fill and selection highlight',
-        contrastNote: '4.6:1 with Accent text',
+        contrastNote: '6.24:1 with Kiln Rust text',
       },
     ],
   },
@@ -975,60 +975,60 @@ export const COLOR_TOKENS: ColorTokenGroup[] = [
     description: 'Soft mineral tints code each studio wing on both the homepage directory and matching subpage banners.',
     tokens: [
       {
-        name: 'Hero Sky',
+        name: 'Hero Warm Clay',
         token: '--pastel-sky',
-        hex: '#E4EEFF',
+        hex: '#F2E6DC',
         role: 'Homepage hero & Submit banner',
-        contrastNote: '14.5:1 with Ink Primary',
+        contrastNote: '13.95:1 with Ink Primary',
       },
       {
-        name: 'Components Ice',
+        name: 'Components Mist Teal',
         token: '--pastel-ice',
-        hex: '#E6F2FF',
+        hex: '#E6EEF0',
         role: 'Components directory & banner',
-        contrastNote: '14.9:1 with Ink Primary',
+        contrastNote: '14.54:1 with Ink Primary',
       },
       {
-        name: 'Templates Mint',
+        name: 'Templates Eucalyptus',
         token: '--pastel-mint',
-        hex: '#E4F5EC',
+        hex: '#E4EFE7',
         role: 'Templates directory & banner',
-        contrastNote: '15.4:1 with Ink Primary',
+        contrastNote: '14.49:1 with Ink Primary',
       },
       {
-        name: 'Motion Cream',
+        name: 'Motion Ochre Butter',
         token: '--pastel-cream',
-        hex: '#FDF3DC',
+        hex: '#FBF0D9',
         role: 'Motion lab directory & banner',
-        contrastNote: '15.7:1 with Ink Primary',
+        contrastNote: '15.12:1 with Ink Primary',
       },
       {
-        name: 'Tokens Blush',
+        name: 'Tokens Soft Coral',
         token: '--pastel-blush',
-        hex: '#FCEAEF',
+        hex: '#F9E5E1',
         role: 'Design tokens directory & banner',
-        contrastNote: '14.6:1 with Ink Primary',
+        contrastNote: '14.10:1 with Ink Primary',
       },
       {
-        name: 'Typography Lavender',
+        name: 'Typography Dusty Plum',
         token: '--pastel-lavender',
-        hex: '#EFEAFD',
+        hex: '#ECE6F2',
         role: 'Typography lab directory & banner',
-        contrastNote: '14.4:1 with Ink Primary',
+        contrastNote: '13.98:1 with Ink Primary',
       },
       {
-        name: 'Icons Sage',
+        name: 'Icons Olive Moss',
         token: '--pastel-sage',
-        hex: '#EAF3EA',
+        hex: '#E9EFE2',
         role: 'Vector marks directory & banner',
-        contrastNote: '15.1:1 with Ink Primary',
+        contrastNote: '14.58:1 with Ink Primary',
       },
       {
-        name: 'Guides Sand',
+        name: 'Guides Raw Linen',
         token: '--pastel-sand',
-        hex: '#F6EFE2',
+        hex: '#F1E9DA',
         role: 'Field guides directory & banner',
-        contrastNote: '15.0:1 with Ink Primary',
+        contrastNote: '14.17:1 with Ink Primary',
       },
     ],
   },
@@ -1057,25 +1057,25 @@ export const SHADOW_TOKENS: ShadowTokenItem[] = [
   {
     name: 'Flat Hairline',
     token: 'border-hairline',
-    value: '1px solid #E5E2DC',
-    usage: 'Default cards and structural boundaries across warm cream paper.',
+    value: '1px solid #DDD7CC',
+    usage: 'Default cards and structural boundaries across warm stone linen.',
   },
   {
     name: 'Lift XS',
     token: '--shadow-xs',
-    value: '0 1px 2px rgba(20, 25, 35, 0.04)',
+    value: '0 1px 2px rgba(31, 27, 24, 0.04)',
     usage: 'Active segmented tabs and light interactive buttons.',
   },
   {
     name: 'Lift SM',
     token: '--shadow-sm',
-    value: '0 2px 8px rgba(20, 25, 35, 0.05), 0 1px 2px rgba(20, 25, 35, 0.03)',
+    value: '0 2px 8px rgba(31, 27, 24, 0.05), 0 1px 2px rgba(31, 27, 24, 0.03)',
     usage: 'Overlapping stat strips and hovered specimen surfaces.',
   },
   {
     name: 'HUD Elevation',
     token: '--shadow-hud',
-    value: '0 16px 40px rgba(20, 25, 35, 0.11), 0 2px 8px rgba(20, 25, 35, 0.05)',
+    value: '0 16px 40px rgba(31, 27, 24, 0.11), 0 2px 8px rgba(31, 27, 24, 0.05)',
     usage: 'Floating agent build log HUD, slide-over drawers, and toast cards.',
   },
 ];
@@ -1379,13 +1379,13 @@ export const FIELD_GUIDES: FieldGuide[] = [
     topic: 'Color & Contrast',
     date: 'Nov 14, 2026',
     readTime: '5 min read',
-    summary: 'Why pure black and crisp white drop shadows feel harsh on cream grounds, and how ink-tinted tokens fix hierarchy.',
+    summary: 'Why pure black and crisp white drop shadows feel harsh on stone grounds, and how ink-tinted tokens fix hierarchy.',
     author: 'Priya Subramanian',
     role: 'Design Systems Lead',
     bodyParagraphs: [
-      'When teams move away from stark white backgrounds toward warmer cream surfaces like #FAF9F5, defaults borrowed from cool gray systems immediately look off. Pure black ink creates excessive contrast glare, while cold gray hairlines appear dirty against warm beige undertones.',
-      'Lowering primary ink slightly to a deep blue-charcoal such as #141923 preserves a 16.5:1 contrast ratio while softening the visual edge between glyphs and paper. Pairing that ink with warm stone hairlines (#E5E2DC) separates surfaces cleanly without needing heavy shadows.',
-      'Always test muted metadata copy directly against its rendered surface rather than pure white. A gray that barely hits 4.5:1 on #FFFFFF often drops below WCAG AA once placed over a pastel card tint or subtle hover background.',
+      'When teams move away from stark white backgrounds toward warmer stone linen surfaces like #F4F1EC, defaults borrowed from cool gray systems immediately look off. Pure black ink creates excessive contrast glare, while cold gray hairlines appear dirty against warm mineral undertones.',
+      'Lowering primary ink slightly to a deep espresso charcoal such as #1F1B18 preserves a 15.2:1 contrast ratio while softening the visual edge between glyphs and paper. Pairing that ink with warm stone hairlines (#DDD7CC) separates surfaces cleanly without needing heavy shadows.',
+      'Always test muted metadata copy directly against its rendered surface rather than pure white. A gray that barely hits 4.5:1 on #FCFBF8 often drops below WCAG AA once placed over a pastel card tint or subtle hover background.',
     ],
     keyTakeaway: 'Tint your borders, shadows, and muted text toward the same hue temperature as your canvas, and verify contrast on the darkest pastel surface.',
   },
@@ -1465,7 +1465,7 @@ export const FIELD_GUIDES: FieldGuide[] = [
     bodyParagraphs: [
       'Any overlay or drawer that responds to mouse clicks must also close predictably when the user presses Escape or clicks the dimmed backdrop. Binding a keydown listener inside an effect tied to open state keeps cleanup effortless.',
       'Give the drawer surface role="dialog", aria-modal="true", and a clear aria-labelledby heading. Keep the reading column capped near 65 characters so long-form guides remain comfortable even on wide desktop monitors.',
-      'Avoid hiding focus rings on close buttons or tab toggles. A crisp 2px cobalt outline with a 2px offset matches the editorial palette while guaranteeing unmistakable keyboard location.',
+      'Avoid hiding focus rings on close buttons or tab toggles. A crisp 2px terracotta outline with a 2px offset matches the editorial palette while guaranteeing unmistakable keyboard location.',
     ],
     keyTakeaway: 'Wire Escape dismissal, dialog semantics, 65ch line lengths, and visible focus-visible outlines into every drawer from day one.',
   },
@@ -1526,7 +1526,7 @@ export const BENTO_SECTIONS: BentoSection[] = [
     title: 'Tokens',
     path: '/tokens',
     pastelVar: 'var(--pastel-blush)',
-    description: 'Warm paper colors, cobalt accent roles, radii, spacing ladders, and one-click CSS export.',
+    description: 'Warm stone colors, terracotta accent roles, radii, spacing ladders, and one-click CSS export.',
     count: STUDIO_COUNTS.tokens,
     countUnit: 'tokens',
     layoutSpan: 'card',
@@ -1580,7 +1580,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.tokens,
     unit: 'design tokens',
     pastelVar: 'var(--pastel-blush)',
-    accentHex: '#BE185D',
+    accentHex: '#B4422C',
     summary: 'Foundational color, radius, spacing, and hairline elevation variables exported as a single stylesheet.',
     breakdown: [
       { label: 'Color tokens', value: COLOR_TOKENS.reduce((acc, g) => acc + g.tokens.length, 0) },
@@ -1596,7 +1596,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.icons,
     unit: 'geometric marks',
     pastelVar: 'var(--pastel-sage)',
-    accentHex: '#15803D',
+    accentHex: '#43643B',
     summary: 'Single-stroke geometric SVG symbols tuned to 1.5px stroke weight across four visual sizes.',
     breakdown: [
       { label: 'Interface', value: ICON_SHAPES.filter((i) => i.category === 'interface').length },
@@ -1612,7 +1612,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.components,
     unit: 'live patterns',
     pastelVar: 'var(--pastel-ice)',
-    accentHex: '#2563EB',
+    accentHex: '#2C5F6E',
     summary: 'Interactive React primitives grouped across actions, inputs, navigation, feedback, data, and overlays.',
     breakdown: componentsByCategory.slice(0, 4),
     gridBox: { x: 256, y: 134, w: 170, h: 158 },
@@ -1624,7 +1624,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.templates,
     unit: 'layout blueprints',
     pastelVar: 'var(--pastel-mint)',
-    accentHex: '#047857',
+    accentHex: '#0F5C52',
     summary: 'Full-page structural wireframes covering editorial homepages, handbooks, changelogs, and catalogs.',
     breakdown: [
       { label: 'Editorial & docs', value: 3 },
@@ -1639,7 +1639,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.motion,
     unit: 'playable presets',
     pastelVar: 'var(--pastel-cream)',
-    accentHex: '#B45309',
+    accentHex: '#A6630C',
     summary: 'Compositor-safe springs, curves, staggers, and reduced-motion fallbacks ready to copy.',
     breakdown: [
       { label: 'Springs & morphs', value: MOTION_PRESETS.filter((m) => m.kind === 'spring' || m.kind === 'morph').length },
@@ -1655,7 +1655,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.typography,
     unit: 'type pairings',
     pastelVar: 'var(--pastel-lavender)',
-    accentHex: '#6D28D9',
+    accentHex: '#634A7E',
     summary: 'Display, prose, and monospace pairings validated on a seven-step modular scale.',
     breakdown: [
       { label: 'Curated pairings', value: TYPE_PAIRINGS.length },
@@ -1670,7 +1670,7 @@ export const SYSTEM_MATRIX: SystemMatrixDomain[] = [
     count: STUDIO_COUNTS.guides,
     unit: 'engineering notes',
     pastelVar: 'var(--pastel-sand)',
-    accentHex: '#92400E',
+    accentHex: '#7A5428',
     summary: 'Short practical essays explaining the design decisions behind every surface in the studio.',
     breakdown: [
       { label: 'Visual & contrast', value: 2 },
@@ -1688,7 +1688,7 @@ export const LATEST_ADDITIONS: LatestAddition[] = [
     kind: 'Component',
     path: '/components',
     date: 'Nov 18',
-    note: 'Cobalt fill with crisp 0.98 press scale and focus ring',
+    note: 'Terracotta fill with crisp 0.98 press scale and focus ring',
   },
   {
     id: 'warm-paper-contrast',
@@ -1696,7 +1696,7 @@ export const LATEST_ADDITIONS: LatestAddition[] = [
     kind: 'Guide',
     path: '/guides',
     date: 'Nov 14',
-    note: '5 min note on pairing charcoal ink with cream grounds',
+    note: '5 min note on pairing espresso ink with stone linen grounds',
   },
 ];
 
