@@ -250,7 +250,7 @@ export function GuidesPage() {
               transition={{ duration: prefersReducedMotion ? 0.1 : 0.2 }}
               onClick={closeGuide}
               aria-hidden="true"
-              className="fixed inset-0 bg-[#141923]/35"
+              className="fixed inset-0 bg-[#1F1B18]/35"
             />
 
             <motion.aside
