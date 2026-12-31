@@ -37,12 +37,12 @@
     z-index: 1;
     border-radius: inherit;
     pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.55);
-    background-color: rgba(250, 249, 245, 0.92);
+    box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.55);
+    background-color: rgba(244, 241, 236, 0.92);
     background-image:
-      linear-gradient(#e5e2dc, #e5e2dc),
-      linear-gradient(#eae7e0, #eae7e0),
-      linear-gradient(#dbeafe, #dbeafe);
+      linear-gradient(#ddd7cc, #ddd7cc),
+      linear-gradient(#eae5dc, #eae5dc),
+      linear-gradient(#faeae2, #faeae2);
     background-repeat: no-repeat;
     background-position:
       16px 20px,
@@ -83,7 +83,7 @@
 }
 
 .build-cursor svg path {
-  stroke: #faf9f5;
+  stroke: #f4f1ec;
   stroke-width: 1.75;
   stroke-linejoin: round;
 }
@@ -98,10 +98,10 @@
   line-height: 1.3;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  background-color: var(--c, #2563eb);
-  color: var(--on, #ffffff);
-  border: 1px solid rgba(20, 25, 35, 0.12);
-  box-shadow: 0 2px 8px rgba(20, 25, 35, 0.14);
+  background-color: var(--c, #c2410c);
+  color: var(--on, #fcfbf8);
+  border: 1px solid rgba(31, 27, 24, 0.14);
+  box-shadow: 0 2px 8px rgba(31, 27, 24, 0.14);
 }
 
 /* Growing dashed -> solid selection marquee */
@@ -110,14 +110,14 @@
   z-index: 60;
   pointer-events: none;
   box-sizing: border-box;
-  border: 1px dashed #2563eb;
-  background-color: rgba(37, 99, 235, 0.06);
+  border: 1px dashed var(--accent, #c2410c);
+  background-color: rgba(194, 65, 12, 0.06);
   transform-origin: top left;
 }
 
 .build-mark[data-set] {
   border-style: solid;
-  border-color: #2563eb;
+  border-color: var(--accent, #c2410c);
   background-color: transparent;
 }
 
@@ -125,8 +125,8 @@
   position: absolute;
   width: 7px;
   height: 7px;
-  background-color: #ffffff;
-  border: 1px solid #2563eb;
+  background-color: #fcfbf8;
+  border: 1px solid var(--accent, #c2410c);
   pointer-events: none;
 }
 
@@ -142,8 +142,8 @@
   transform: translateX(-50%);
   padding: 2px 6px;
   border-radius: 4px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--accent, #c2410c);
+  color: #fcfbf8;
   font-family: var(--font-mono, "Geist Mono", monospace);
   font-size: 10px;
   font-weight: 500;
@@ -164,7 +164,7 @@
 }
 
 .build-pixels > span {
-  background-color: var(--c, #2563eb);
+  background-color: var(--c, #c2410c);
   opacity: 0;
   animation: uiverse-pix 0.72s steps(4, end) both;
 }
@@ -178,7 +178,7 @@
 .build-typing-overlay {
   position: absolute;
   inset: 0;
-  color: var(--build-type-color, #141923);
+  color: var(--build-type-color, #1f1b18);
   pointer-events: none;
   white-space: inherit;
   font: inherit;
@@ -192,7 +192,7 @@
   height: 0.88em;
   margin-left: 1px;
   vertical-align: -0.1em;
-  background-color: #2563eb;
+  background-color: var(--accent, #c2410c);
 }
 
 @keyframes uiverse-land {
@@ -217,10 +217,10 @@
 
 @keyframes uiverse-flash {
   0% {
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.45);
   }
   100% {
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 2px rgba(194, 65, 12, 0);
   }
 }
 
