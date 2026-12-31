@@ -6,15 +6,15 @@
   --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #faf9f5;
-  --color-surface: #ffffff;
-  --color-hairline: #e5e2dc;
-  --color-ink: #141923;
-  --color-ink-secondary: #4b5563;
-  --color-ink-muted: #5e6976;
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-accent-soft: #e8f0fe;
+  --color-canvas: #f4f1ec;
+  --color-surface: #fcfbf8;
+  --color-hairline: #ddd7cc;
+  --color-ink: #1f1b18;
+  --color-ink-secondary: #514942;
+  --color-ink-muted: #6b6058;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-accent-soft: #faeae2;
 }
 
 @layer base {
