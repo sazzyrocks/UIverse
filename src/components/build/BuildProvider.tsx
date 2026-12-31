@@ -374,7 +374,7 @@ function animateTypeElement(
   const overlay = document.createElement('span');
   overlay.className = 'build-typing-overlay';
   overlay.setAttribute('aria-hidden', 'true');
-  overlay.style.setProperty('--build-type-color', computed.color || '#141923');
+  overlay.style.setProperty('--build-type-color', computed.color || '#1F1B18');
 
   const textNode = document.createTextNode('');
   const caret = document.createElement('span');
