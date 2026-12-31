@@ -24,7 +24,7 @@ function SpringPlayground({ prefersReduced }: { prefersReduced: boolean | null }
                 ? { duration: 0.14 }
                 : { type: 'spring', stiffness: 420, damping: 32, mass: 0.9 }
             }
-            className="h-8 w-20 rounded-[8px] border border-[#1D4ED8] bg-[var(--accent)]"
+            className="h-8 w-20 rounded-[8px] border border-[var(--accent-hover)] bg-[var(--accent)]"
           />
         </div>
       </div>
@@ -333,7 +333,7 @@ export function MotionPage() {
             className={cn(
               'flex flex-wrap items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-[13px]',
               prefersReducedMotion
-                ? 'border-[#F2DCAB] bg-[var(--pastel-cream)] text-[var(--status-warn-ink)]'
+                ? 'border-[#E8D4A2] bg-[var(--pastel-cream)] text-[var(--status-warn-ink)]'
                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
             )}
           >
