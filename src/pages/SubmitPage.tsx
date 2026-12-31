@@ -198,7 +198,7 @@ export function SubmitPage() {
                     <strong className="font-medium text-[var(--ink-primary)]">
                       Warm-paper compatible:
                     </strong>{' '}
-                    use hairline borders and charcoal ink rather than pure black or heavy shadows.
+                    use hairline borders and espresso ink rather than pure black or heavy shadows.
                   </li>
                   <li className="border-b border-[var(--border-hairline)] pb-3">
                     <strong className="font-medium text-[var(--ink-primary)]">
