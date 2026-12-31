@@ -23,7 +23,7 @@ type TextAlignment = 'left' | 'center' | 'right';
 
 const DEFAULT_HEADLINE = 'Quiet structure lets the craft speak first';
 const DEFAULT_BODY =
-  'Generous spacing, deep charcoal ink, and disciplined scale keep dense interface specs effortless to scan across desktop and mobile screens.';
+  'Generous spacing, deep espresso ink, and disciplined scale keep dense interface specs effortless to scan across desktop and mobile screens.';
 
 const DISPLAY_SIZE_STEPS = [
   { label: 'S', value: 36 },
@@ -106,7 +106,7 @@ export function TypographyPage() {
     <div className="studio-container space-y-10 py-8 sm:space-y-12 sm:py-10">
       <PageBanner
         title="Typography"
-        subtitle="Test display, prose, and monospace pairings directly on warm cream paper. Edit headlines live, adjust scale and rhythm, and copy exact CSS font stacks."
+        subtitle="Test display, prose, and monospace pairings directly on warm stone linen. Edit headlines live, adjust scale and rhythm, and copy exact CSS font stacks."
         pastelVar="var(--pastel-lavender)"
         countLabel={`${STUDIO_COUNTS.typography} pairings, ${TYPE_SCALE.length} scale steps`}
         action={
