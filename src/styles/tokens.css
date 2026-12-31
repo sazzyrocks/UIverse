@@ -1,0 +1,147 @@
+/* Hallmark: UIverse warm editorial paper system — tactile light surfaces, single cobalt accent, hairline geometry */
+/* Critique: Only light mode; zero pure black, zero purple gradients, zero neon glows, >=4.5:1 ink contrast, compositor-only motion. */
+
+:root {
+  /* Core paper & surface tokens */
+  --bg-canvas: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f1eb;
+  --border-hairline: #e5e2dc;
+  --border-strong: #d3cec4;
+
+  /* Ink scale (deep charcoal, never pure black) */
+  --ink-primary: #141923;
+  --ink-secondary: #4b5563;
+  --ink-muted: #5e6976;
+  --ink-on-accent: #ffffff;
+
+  /* Single cobalt accent */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #e8f0fe;
+  --accent-ring: rgba(37, 99, 235, 0.35);
+
+  /* Status tokens (muted, editorial) */
+  --status-success-bg: #e6f4ec;
+  --status-success-ink: #166534;
+  --status-warn-bg: #fef3c7;
+  --status-warn-ink: #92400e;
+  --status-error-bg: #fee2e2;
+  --status-error-ink: #991b1b;
+
+  /* Section-coded pastels */
+  --pastel-sky: #e4eeff;
+  --pastel-ice: #e6f2ff;
+  --pastel-mint: #e4f5ec;
+  --pastel-cream: #fdf3dc;
+  --pastel-blush: #fceaef;
+  --pastel-lavender: #efeafd;
+  --pastel-sage: #eaf3ea;
+  --pastel-sand: #f6efe2;
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Shadows — subtle ink-tinted paper lift, never neon */
+  --shadow-xs: 0 1px 2px rgba(20, 25, 35, 0.04);
+  --shadow-sm: 0 2px 8px rgba(20, 25, 35, 0.05), 0 1px 2px rgba(20, 25, 35, 0.03);
+  --shadow-md: 0 10px 30px rgba(20, 25, 35, 0.07), 0 2px 6px rgba(20, 25, 35, 0.04);
+  --shadow-hud: 0 16px 40px rgba(20, 25, 35, 0.11), 0 2px 8px rgba(20, 25, 35, 0.05);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 64px;
+
+  /* Fixed z-index layers */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-cursors: 40;
+  --z-hud: 50;
+  --z-toast: 60;
+  --z-modal: 70;
+
+  /* Timing curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}
+
+/* Font utility helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Layout shell helper */
+.studio-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .studio-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Editorial card surface */
+.paper-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+/* Subtle paper grid backdrop for specimen previews */
+.specimen-grid {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(20, 25, 35, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Tabular figures for live metrics, timestamps, and counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar refinement for code panes */
+.code-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}

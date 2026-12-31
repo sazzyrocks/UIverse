@@ -1,0 +1,253 @@
+/* UIverse Build Engine — pure CSS compositor-only mechanics */
+
+.uiverse-build-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: clip;
+}
+
+:where([data-block]) {
+  position: relative;
+}
+
+.build-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-build-playing] [data-block]:not([data-state="done"]) > .build-fill {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-build-playing] [data-block][data-state="done"] > .build-fill {
+    animation: uiverse-land 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Brief hairline skeleton placeholder during the rough phase (no infinite pulse) */
+  [data-build-playing] [data-block][data-state="rough"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.55);
+    background-color: rgba(250, 249, 245, 0.92);
+    background-image:
+      linear-gradient(#e5e2dc, #e5e2dc),
+      linear-gradient(#eae7e0, #eae7e0),
+      linear-gradient(#dbeafe, #dbeafe);
+    background-repeat: no-repeat;
+    background-position:
+      16px 20px,
+      16px 40px,
+      16px 58px;
+    background-size:
+      42% 10px,
+      68% 8px,
+      28% 8px;
+    animation: uiverse-rough-in 0.18s ease-out both;
+  }
+
+  [data-build-playing] [data-block][data-flash] {
+    animation: uiverse-flash 0.5s ease-out both;
+  }
+}
+
+/* Document-space imperative cursors */
+.build-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  will-change: transform;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translate3d(-240px, -240px, 0);
+}
+
+.build-cursor svg {
+  display: block;
+  width: 20px;
+  height: 22px;
+  margin-left: -2px;
+  margin-top: -2px;
+}
+
+.build-cursor svg path {
+  stroke: #faf9f5;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.build-cursor-pill {
+  margin: -2px 0 0 11px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-family: var(--font-sans, "Geist", system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background-color: var(--c, #2563eb);
+  color: var(--on, #ffffff);
+  border: 1px solid rgba(20, 25, 35, 0.12);
+  box-shadow: 0 2px 8px rgba(20, 25, 35, 0.14);
+}
+
+/* Growing dashed -> solid selection marquee */
+.build-mark {
+  position: absolute;
+  z-index: 60;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px dashed #2563eb;
+  background-color: rgba(37, 99, 235, 0.06);
+  transform-origin: top left;
+}
+
+.build-mark[data-set] {
+  border-style: solid;
+  border-color: #2563eb;
+  background-color: transparent;
+}
+
+.build-mark-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: #ffffff;
+  border: 1px solid #2563eb;
+  pointer-events: none;
+}
+
+.build-mark-handle[data-pos="tl"] { top: -4px; left: -4px; }
+.build-mark-handle[data-pos="tr"] { top: -4px; right: -4px; }
+.build-mark-handle[data-pos="bl"] { bottom: -4px; left: -4px; }
+.build-mark-handle[data-pos="br"] { bottom: -4px; right: -4px; }
+
+.build-mark > b {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-family: var(--font-mono, "Geist Mono", monospace);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One-shot 10 x rows CSS-grid pixel dissolve */
+.build-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  display: grid;
+  overflow: hidden;
+}
+
+.build-pixels > span {
+  background-color: var(--c, #2563eb);
+  opacity: 0;
+  animation: uiverse-pix 0.72s steps(4, end) both;
+}
+
+/* Reflow-free typewriter headline overlay */
+.build-typing {
+  position: relative;
+  color: transparent !important;
+}
+
+.build-typing-overlay {
+  position: absolute;
+  inset: 0;
+  color: var(--build-type-color, #141923);
+  pointer-events: none;
+  white-space: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.build-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.88em;
+  margin-left: 1px;
+  vertical-align: -0.1em;
+  background-color: #2563eb;
+}
+
+@keyframes uiverse-land {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uiverse-rough-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uiverse-flash {
+  0% {
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes uiverse-pix {
+  0% {
+    opacity: 0.88;
+  }
+  58% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-build-layer {
+    display: none !important;
+  }
+
+  [data-build-playing] [data-block] > .build-fill {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+
+  [data-build-playing] [data-block][data-state="rough"]::after {
+    display: none !important;
+  }
+}
