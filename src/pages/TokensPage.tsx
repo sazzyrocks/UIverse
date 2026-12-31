@@ -68,7 +68,7 @@ export function TokensPage() {
     <div className="studio-container space-y-10 py-8 sm:py-10">
       <PageBanner
         title="Tokens"
-        subtitle="Warm cream paper colors, single cobalt accent roles, radius curves, spacing steps, and ink-tinted elevation tokens backing every UIverse surface."
+        subtitle="Warm stone linen colors, single terracotta accent roles, radius curves, spacing steps, and espresso-tinted elevation tokens backing every UIverse surface."
         pastelVar="var(--pastel-blush)"
         countLabel={`${TOTAL_TOKEN_COUNT} design tokens`}
         action={
@@ -340,7 +340,7 @@ export function TokensPage() {
               Elevation &amp; hairlines
             </h2>
             <p className="mt-1 text-[14px] text-[var(--ink-secondary)]">
-              Rest cards flat on cream paper with 1px rules; reserve soft charcoal-tinted shadows for floating overlays.
+              Rest cards flat on warm stone with 1px rules; reserve soft espresso-tinted shadows for floating overlays.
             </p>
           </div>
         </BuildReveal>
