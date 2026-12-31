@@ -287,11 +287,11 @@ function DisclosureRowPreview() {
   const rows = [
     {
       title: 'Why keep borders at 1px hairline?',
-      body: 'Subtle stone rules separate dense controls without stacking heavy shadows across warm cream surfaces.',
+      body: 'Subtle stone rules separate dense controls without stacking heavy shadows across warm stone surfaces.',
     },
     {
       title: 'Does this support keyboard focus?',
-      body: 'Each row is a native button with aria-expanded and a visible cobalt focus-visible outline.',
+      body: 'Each row is a native button with aria-expanded and a visible terracotta focus-visible outline.',
     },
   ];
 
@@ -441,19 +441,19 @@ function CalloutBannerPreview() {
 
   const styles = {
     info: {
-      box: 'bg-[var(--accent-soft)] border-[#C7DCFD] text-[var(--ink-primary)]',
+      box: 'bg-[var(--accent-soft)] border-[#ECCBB9] text-[var(--ink-primary)]',
       icon: <Info size={16} weight="fill" className="text-[var(--accent)]" aria-hidden="true" />,
       title: 'Tokens synced locally',
       desc: 'CSS custom properties match tokens.css.',
     },
     warn: {
-      box: 'bg-[var(--status-warn-bg)] border-[#F2DCAB] text-[var(--status-warn-ink)]',
+      box: 'bg-[var(--status-warn-bg)] border-[#E8D4A2] text-[var(--status-warn-ink)]',
       icon: <WarningCircle size={16} weight="fill" className="text-[var(--status-warn-ink)]" aria-hidden="true" />,
       title: 'Check muted contrast',
-      desc: 'Verify ink readability over cream tints.',
+      desc: 'Verify ink readability over warm stone tints.',
     },
     success: {
-      box: 'bg-[var(--status-success-bg)] border-[#C2E7D3] text-[var(--status-success-ink)]',
+      box: 'bg-[var(--status-success-bg)] border-[#BDD5C4] text-[var(--status-success-ink)]',
       icon: <CheckCircle size={16} weight="fill" className="text-[var(--status-success-ink)]" aria-hidden="true" />,
       title: 'Build check passed',
       desc: 'Zero layout shift across all routes.',
@@ -495,9 +495,9 @@ function CalloutBannerPreview() {
 function StatusBadgesPreview() {
   const [selected, setSelected] = useState<string>('Stable');
   const pills = [
-    { label: 'Stable', cls: 'bg-[var(--pastel-mint)] text-[var(--status-success-ink)] border-[#C2E7D3]' },
-    { label: 'v2.4', cls: 'bg-[var(--accent-soft)] text-[var(--accent-hover)] border-[#C7DCFD] font-mono tabular-nums' },
-    { label: 'In review', cls: 'bg-[var(--pastel-cream)] text-[var(--status-warn-ink)] border-[#F2DCAB]' },
+    { label: 'Stable', cls: 'bg-[var(--pastel-mint)] text-[var(--status-success-ink)] border-[#BDD5C4]' },
+    { label: 'v2.4', cls: 'bg-[var(--accent-soft)] text-[var(--accent-hover)] border-[#ECCBB9] font-mono tabular-nums' },
+    { label: 'In review', cls: 'bg-[var(--pastel-cream)] text-[var(--status-warn-ink)] border-[#E8D4A2]' },
     { label: 'Draft', cls: 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] border-[var(--border-hairline)]' },
   ];
 
