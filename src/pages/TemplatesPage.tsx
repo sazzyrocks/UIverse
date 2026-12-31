@@ -202,7 +202,7 @@ export function TemplatesPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0.1 : 0.2 }}
-              className="fixed inset-0 cursor-default bg-[#141923]/30"
+              className="fixed inset-0 cursor-default bg-[#1F1B18]/30"
             />
             <motion.aside
               role="dialog"
